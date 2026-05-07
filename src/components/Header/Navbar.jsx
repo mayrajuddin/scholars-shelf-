@@ -2,7 +2,8 @@
 
 const Navbar = () => {
     const navLinks = <>
-        <li><a>Home</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="books">Books</a></li>
         <li><a>About</a></li>
         <li><a>Contact</a></li>
     </>
@@ -27,7 +28,8 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    <a className="btn">Button</a>
+    <a className="btn bg-[#23BE0A] text-white rounded-md">Button</a>
+    <a className="btn bg-accent text-white rounded-md">Button</a>
   </div>
 </div>
     );
