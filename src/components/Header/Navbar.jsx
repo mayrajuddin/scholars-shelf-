@@ -1,11 +1,12 @@
+import { Link } from "react-router";
 
 
 const Navbar = () => {
     const navLinks = <>
-        <li><a href="/">Home</a></li>
-        <li><a href="books">Books</a></li>
-        <li><a>About</a></li>
-        <li><a>Contact</a></li>
+        <Link to='/'>Home</Link>
+        <Link to='/books'>Books</Link>
+        <Link to='/about'>About</Link>
+        <Link to='/contact'>Contact</Link>
     </>
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -16,14 +17,14 @@ const Navbar = () => {
       </div>
       <ul
         tabIndex="-1"
-        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow ">
         {navLinks}
       </ul>
     </div>
     <a className="btn btn-ghost text-xl">Scholar's Shelf</a>
   </div>
   <div className="navbar-center hidden lg:flex">
-    <ul className="menu menu-horizontal px-1">
+    <ul className="menu menu-horizontal px-1 gap-3">
      {navLinks}
     </ul>
   </div>

@@ -3,22 +3,29 @@ import Root from "../pages/Root/Root";
 import ErrorPage from "../pages/ErrorPage/ErrorPage";
 import Home from "../pages/Home/Home";
 import Books from "../pages/Books/Books";
-
-
+import BookDetails from "../pages/Books/BookDetails";
 
 export const router = createBrowserRouter([
-  {path: '/', Component: Root,
-    errorElement: <ErrorPage/>,
-    children:[
-        {
-            index: true,
-            path: '/',
-            Component: Home
-        },
-        {
-          path: 'books',
-          Component: Books
-        }
-    ]
-  }
-])
+  {
+    path: "/",
+    Component: Root,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
+        loader: () => fetch("data.json"),
+        path: "/",
+        Component: Home,
+      },
+      {
+        path: "/books",
+        loader: () => fetch("data.json"),
+        Component: Books,
+      },
+      {
+        path: '/bookDetails/:id',
+        Component: BookDetails
+      }
+    ],
+  },
+]);
