@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 const BookCard = ({data}) => {
     const {image,bookName,bookId} =data
-    console.log(data);
+    // console.log(data);
   return (
     <Link to={`/bookDetails/${bookId}`}>
     <div className="card w-96 border border-zinc-300 ">
