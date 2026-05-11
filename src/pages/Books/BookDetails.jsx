@@ -1,4 +1,5 @@
 import { useLoaderData, useParams } from "react-router";
+import { addToLocalStore } from "../../utilities/localStore";
 
 const BookDetails = () => {
   const bookData = useLoaderData();
@@ -6,6 +7,10 @@ const BookDetails = () => {
   const getIdData = bookData.find((book) => book.bookId === parseInt(id));
 //   console.log(getIdData);
   const { image, bookName, author, publisher, review, tags ,totalPages,yearOfPublishing,rating} = getIdData;
+
+  const handleMarkAsRead = id => {
+    addToLocalStore(id)
+  }
   return (
     <div className="w-3/4 mx-auto my-8 flex flex-wrap gap-6 ">
       <div className="flex-1 bg-[#F3F3F3] py-16 rounded-xl">
@@ -49,6 +54,10 @@ const BookDetails = () => {
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div className="">
+            <button className="btn mr-2" onClick={()=> handleMarkAsRead(id)}>Mark as read</button>
+            <button className="btn bg-accent text-white rounded-md">Add to wishlist</button>
           </div>
         </div>
       </div>
